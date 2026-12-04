@@ -1,0 +1,75 @@
+ <h1 align="center">MISLEADING REPORT</h1>
+
+ <h2 align="Purpose</h2>
+The purpose of this analysis is to prepare a report for the Management Board based on documents produced by an employee who has just left the company. The previous analyst left behind a file containing 12 questions, on which the quarterly report for the board of the KinoPunkt cinema chain is based. 
+Unfortunately, the database contains numerous errors and inconsistencies, so the data must be carefully prepared to ensure that the final report is reliable.
+
+
+BAR TABLE
+- transakcja_id INT 4 - Primary Key
+- seans_id INT 4
+- wartosc NUMERIC (7,2)
+- data_transakcji TIMESTAMP
+
+BILETY TABLE
+- bilet_id INT 4 - Primary Key
+- seans_id INT 4
+- klient_id INT 4 (ma wartości po przecinku do poprawy)
+- rodzaj TEXT
+- cena NUMERIC (6,2)
+- kanal TEXT
+- data_zakupu TIMESTAMP
+
+FILMY TABLE
+- film_id INT 4 - Primary Key
+- tytul TEXT
+- gatunek TEXT
+- czas_trwania_min INT 4
+- data_premiery DATE
+- kategoria_wiekowa TEXT
+
+KINA TABLE
+- kino_id INT 4 - Primary Key
+- nazwa TEXT
+- miasto TEXT
+- data_otwarcia DATE
+
+KLIENCI TABLE
+- klient_id INT 4 - Primary Key
+- imie TEXT
+- nazwisko TEXT
+- email TEXT
+- telefon TEXT
+- maisto TEXT
+- data_zalozenia_karty DATE
+
+ODPOWIEDZI TABLE 
+- pytanie INT 4 - Primary key
+- skrot TEXT
+- wskazowka TEXT
+
+REZERWACJE_GRUPOWE TABLE
+- rezerwaca_id INT 4 - Primary Key
+- zamawiajacy TEXT
+- kino_id INT 4
+- data_wizyty TEXT
+- liczba_osob INT 4
+- tytul_filmu TEXT
+
+SALE TABLE
+- sala_id INT 4 - Primary Key
+- kino_id INT 4
+- nazwa TEXT
+- liczba_miejsc INT 4
+
+SEANSE TABLE
+- seans_id INT 4 - Primary Key
+- film_id INT 4
+- sala_id INT 4
+- data_seansu TIMESTAMP
+- cena_normalna NUMERIC (6,2)
+
+
+- 
+
+
