@@ -1,6 +1,8 @@
+
  <h1 align="center">MISLEADING REPORT</h1>
 
- <h2 align="Purpose</h2>
+Purpose
+  
 The purpose of this analysis is to prepare a report for the Management Board based on documents produced by an employee who has just left the company. The previous analyst left behind a file containing 12 questions, on which the quarterly report for the board of the KinoPunkt cinema chain is based. 
 Unfortunately, the database contains numerous errors and inconsistencies, so the data must be carefully prepared to ensure that the final report is reliable.
 
