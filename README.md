@@ -7,6 +7,9 @@ The purpose of this analysis is to prepare a report for the Management Board bas
 Unfortunately, the database contains numerous errors and inconsistencies, so the data must be carefully prepared to ensure that the final report is reliable.
 
 
+<img width="802" height="631" alt="image" src="https://github.com/user-attachments/assets/a18df16b-c4d4-4b23-bafa-6cda9a7cddbd" />
+
+
 BAR TABLE
 - transakcja_id INT 4 - Primary Key
 - seans_id INT 4
