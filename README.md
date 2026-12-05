@@ -75,8 +75,8 @@ WHERE s.data_seansu BETWEEN '2025-12-01' AND '2025-12-31';
 December revenue: 1990136.00
 
 Insights:
-- my first thought was I need to change data type because hours can badly impact my result,
-- also kanal column needs cleaning because there records like 'online', 'Online', 'ONLINE' so I unified them.
+- my first thought was I need to change date type because hours can badly impact my result,
+- also the kanal column needs cleaning because there are records like 'online', 'Online', 'ONLINE' so I unified them.
 
 ```
 create view bilety_cl as
