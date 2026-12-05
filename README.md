@@ -18,11 +18,26 @@ The data covers the fourth quarter of 2025: from October 1 to December 31.
 
 <img width="874" height="480" alt="image" src="https://github.com/user-attachments/assets/a82d1d44-f2a2-4d11-8b55-2864ebf7a6b1" />
 
-<img width="155" height="190" alt="image" src="https://github.com/user-attachments/assets/24af379f-341f-431c-8d64-3ac0bbd42f69" />
+<img width="151" height="184" alt="image" src="https://github.com/user-attachments/assets/9fed7139-00aa-40a9-86d2-1b54623d775f" />
 
-As we can see number of rows is correct for every table. 
 
-2. 
+As we can see, the numbers of rows are correct for every of the 8 tables. 
+
+Pytania:
+
+1. Sprzedane bilety w IV kwartale
+To zapytanie jest w porządku. Wpisz jego wynik.
+2. Sprawdź, jakiego typu są sprzedane i miejsca i co robi z nimi dzielenie.
+3. Jakiego typu jest data_seansu? Co znaczy '2025-12-31' dla kolumny z godziną?
+4. Czy w kolumnie klient_id w tabeli bilety są NULL-e? Co NOT IN robi z NULL-em na liście?
+5. Jak w SQL sprawdza się, czy wartość jest pusta?
+6. W jakiej kolejności SQL czyta AND i OR?
+7. Ile wierszy powstaje dla seansu, który ma 40 biletów i 10 transakcji w barze?
+8. Jaką wartość ma b.data_zakupu w wierszu seansu, który nie ma żadnego biletu?
+9. Czy nazwa kina jest unikalna? Sprawdź tabelę kino.kina.
+10. Jakie wartości są w kolumnie kanal? Sprawdź DISTINCT.
+11. To zapytanie jest w porządku. Wpisz tytuł filmu.
+12. Jakiego typu jest data_wizyty? Jak porównuje się teksty?
 
 ## Tables
 BAR TABLE
@@ -65,7 +80,7 @@ KLIENCI TABLE
 
 ODPOWIEDZI TABLE 
 - pytanie INT 4 - Primary key
-- skrot TEXT
+- skrot TEXT -  wartości mają format MD5.
 - wskazowka TEXT
 
 REZERWACJE_GRUPOWE TABLE
