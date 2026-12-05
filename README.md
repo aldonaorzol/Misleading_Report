@@ -23,21 +23,62 @@ The data covers the fourth quarter of 2025: from October 1 to December 31.
 
 As we can see, the numbers of rows are correct for every of the 8 tables. 
 
-Pytania:
+Questions:
 
-1. Sprzedane bilety w IV kwartale
-To zapytanie jest w porządku. Wpisz jego wynik.
-2. Sprawdź, jakiego typu są sprzedane i miejsca i co robi z nimi dzielenie.
-3. Jakiego typu jest data_seansu? Co znaczy '2025-12-31' dla kolumny z godziną?
-4. Czy w kolumnie klient_id w tabeli bilety są NULL-e? Co NOT IN robi z NULL-em na liście?
-5. Jak w SQL sprawdza się, czy wartość jest pusta?
-6. W jakiej kolejności SQL czyta AND i OR?
-7. Ile wierszy powstaje dla seansu, który ma 40 biletów i 10 transakcji w barze?
-8. Jaką wartość ma b.data_zakupu w wierszu seansu, który nie ma żadnego biletu?
-9. Czy nazwa kina jest unikalna? Sprawdź tabelę kino.kina.
-10. Jakie wartości są w kolumnie kanal? Sprawdź DISTINCT.
-11. To zapytanie jest w porządku. Wpisz tytuł filmu.
-12. Jakiego typu jest data_wizyty? Jak porównuje się teksty?
+1. Tickets sold in the fourth quarter.
+
+I want to make sure there aren't any duplicated values. 
+
+```
+SELECT 
+count(*) as numer_of_records, 
+count(distinct bilet_id) as unique_values
+FROM kino.bilety;
+```
+
+<img width="320" height="52" alt="image" src="https://github.com/user-attachments/assets/7017c47d-e96c-4acd-b15f-63b22c17ed60" />
+
+As we can see on the screenshot above data doesn't include duplicated values.
+
+2.  Średnie obłożenie seansu (w %) - Sprawdź, jakiego typu są sprzedane i miejsca i co robi z nimi dzielenie.
+
+Oliwier put below query
+
+```
+SELECT ROUND(AVG(sprzedane * 100 / miejsca), 1) AS oblozenie_proc
+FROM (
+ SELECT s.seans_id, sa.liczba_miejsc AS miejsca, COUNT(b.bilet_id) AS sprzedane
+ FROM kino.seanse AS s
+ JOIN kino.sale AS sa ON sa.sala_id = s.sala_id
+ LEFT JOIN kino.bilety AS b ON b.seans_id = s.seans_id
+ GROUP BY s.seans_id, sa.liczba_miejsc
+) AS x;
+```
+
+Insights:
+- This query takes all data, in accordance with the guidelines the report should contain only the last quarter.
+- The first select treats every cinema hall with equal weight.
+
+The query calculates an average of percentages, which means that a screening in an 80-seat auditorium carries the same weight as a screening in a 220-seat auditorium.
+
+Oliwier’s report calculates the average across screenings, giving each screening equal weight.
+
+In this case, weighted occupancy is more appropriate because it is calculated as SUM(tickets_sold) / SUM(seats_available), meaning the total number of tickets sold relative to the total number of available seats.
+
+Do sprawdzenia !!!!!
+Obłożenie powyżej 100%. Jeśli sprzedanych biletów jest więcej niż miejsc, to oznacza błąd w danych.
+Dane w sale. Warto sprawdzić, czy nie ma sal z 0 miejsc (dzielenie przez zero) i czy sala w seanse na pewno istnieje w sale.
+ 
+4. Przychód z biletów w grudniu (zł) - Jakiego typu jest data_seansu? Co znaczy '2025-12-31' dla kolumny z godziną?
+5. Posiadacze karty bez żadnego biletu w IV kwartale -  Czy w kolumnie klient_id w tabeli bilety są NULL-e? Co NOT IN robi z NULL-em na liście?
+6. Klienci bez adresu e-mail - Jak w SQL sprawdza się, czy wartość jest pusta?
+7. Bilety ulgowe i szkolne w Krakowie - W jakiej kolejności SQL czyta AND i OR?
+8. Przychód z baru w IV kwartale (zł) - Ile wierszy powstaje dla seansu, który ma 40 biletów i 10 transakcji w barze?
+9. Seanse w grudniu bez ani jednego sprzedanego biletu - Jaką wartość ma b.data_zakupu w wierszu seansu, który nie ma żadnego biletu?
+10. Najlepsze kino IV kwartału: przychód z biletów (zł) - Czy nazwa kina jest unikalna? Sprawdź tabelę kino.kina.
+11. Udział biletów kupionych online (w %) - Jakie wartości są w kolumnie kanal? Sprawdź DISTINCT.
+12. Najpopularniejszy film kwartału (tytuł) - To zapytanie jest w porządku. Wpisz tytuł filmu.
+13. Rezerwacje grupowe w grudniu (liczba grup) - Jakiego typu jest data_wizyty? Jak porównuje się teksty?
 
 ## Tables
 BAR TABLE
