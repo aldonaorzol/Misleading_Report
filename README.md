@@ -40,9 +40,9 @@ FROM kino.bilety;
 
 As we can see on the screenshot above data doesn't include duplicated values.
 
-2.  Średnie obłożenie seansu (w %) - Sprawdź, jakiego typu są sprzedane i miejsca i co robi z nimi dzielenie.
+2.  Average screening occupancy (in %)
 
-Oliwier put below query
+Oliwier put below query:
 
 ```
 SELECT ROUND(AVG(sprzedane * 100 / miejsca), 1) AS oblozenie_proc
@@ -58,29 +58,14 @@ FROM (
 Insights:
 - This query takes all data, in accordance with the guidelines the report should contain only the last quarter.
 
-```
-SELECT ROUND(
-    AVG(sprzedane * 100.0 / miejsca),                ------------ average of occupancy
-    1
-) AS oblozenie_proc
-FROM (
-    SELECT
-        s.seans_id,
-        sa.liczba_miejsc AS miejsca,
-        COUNT(b.bilet_id) AS sprzedane              ------------- count number of a sold ticket
-    FROM kino.seanse s
-    JOIN kino.sale sa
-        ON sa.sala_id = s.sala_id
-    LEFT JOIN kino.bilety b
-        ON b.seans_id = s.seans_id
-    WHERE EXTRACT(MONTH FROM s.data_seansu) IN (10, 11, 12)
-    GROUP BY
-        s.seans_id,
-        sa.liczba_miejsc
-) x;
-```
+<img width="765" height="577" alt="image" src="https://github.com/user-attachments/assets/5cc657be-66d4-4c35-961a-d9bc81e21768" />
+
+To sum up:
+- Oliwier's query retrived underestimated result 20,3 because he used * 100 / end while quiery was being calculated without data after comma. As a result query shows wrong number. 
  
 3. Przychód z biletów w grudniu (zł) - Jakiego typu jest data_seansu? Co znaczy '2025-12-31' dla kolumny z godziną?
+
+  
 5. Posiadacze karty bez żadnego biletu w IV kwartale -  Czy w kolumnie klient_id w tabeli bilety są NULL-e? Co NOT IN robi z NULL-em na liście?
 6. Klienci bez adresu e-mail - Jak w SQL sprawdza się, czy wartość jest pusta?
 7. Bilety ulgowe i szkolne w Krakowie - W jakiej kolejności SQL czyta AND i OR?
