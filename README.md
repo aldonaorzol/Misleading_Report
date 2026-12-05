@@ -115,7 +115,7 @@ To sum up:
 - previous analityc didn't changed the data type on Date. So his results count every data from 1 december to 30 december. Due to the fact that column data_seansu had TIMESTAMP type, DBeaver omit record after 2025-12-31 00:00:00. 
 
 
-4. Posiadacze karty bez żadnego biletu w IV kwartale 
+4. Cardholders with no tickets in the fourth quarter
 
 ```
 SELECT COUNT(*) AS bez_zakupu
@@ -125,7 +125,11 @@ WHERE klient_id NOT IN (SELECT klient_id FROM kino.bilety);
 
 SQL interpretuje zapytanie Oliwiera tak klient_id <> NULL, NULL nie zwraca TRUE ani FALSE, tylko UNKNOWN.
 
+<img width="301" height="354" alt="image" src="https://github.com/user-attachments/assets/411d2765-087f-42a0-853a-69dd8deb78a0" />
 
+
+To sum up:
+-I added a filter to exclude NULL values ​​in the subquery, which ensures the result is correct.
 
 
 5. Klienci bez adresu e-mail - Jak w SQL sprawdza się, czy wartość jest pusta?
