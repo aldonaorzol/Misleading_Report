@@ -57,19 +57,30 @@ FROM (
 
 Insights:
 - This query takes all data, in accordance with the guidelines the report should contain only the last quarter.
-- The first select treats every cinema hall with equal weight.
 
-The query calculates an average of percentages, which means that a screening in an 80-seat auditorium carries the same weight as a screening in a 220-seat auditorium.
-
-Oliwier’s report calculates the average across screenings, giving each screening equal weight.
-
-In this case, weighted occupancy is more appropriate because it is calculated as SUM(tickets_sold) / SUM(seats_available), meaning the total number of tickets sold relative to the total number of available seats.
-
-Do sprawdzenia !!!!!
-Obłożenie powyżej 100%. Jeśli sprzedanych biletów jest więcej niż miejsc, to oznacza błąd w danych.
-Dane w sale. Warto sprawdzić, czy nie ma sal z 0 miejsc (dzielenie przez zero) i czy sala w seanse na pewno istnieje w sale.
+```
+SELECT ROUND(
+    AVG(sprzedane * 100.0 / miejsca),                ------------ average of occupancy
+    1
+) AS oblozenie_proc
+FROM (
+    SELECT
+        s.seans_id,
+        sa.liczba_miejsc AS miejsca,
+        COUNT(b.bilet_id) AS sprzedane              ------------- count number of a sold ticket
+    FROM kino.seanse s
+    JOIN kino.sale sa
+        ON sa.sala_id = s.sala_id
+    LEFT JOIN kino.bilety b
+        ON b.seans_id = s.seans_id
+    WHERE EXTRACT(MONTH FROM s.data_seansu) IN (10, 11, 12)
+    GROUP BY
+        s.seans_id,
+        sa.liczba_miejsc
+) x;
+```
  
-4. Przychód z biletów w grudniu (zł) - Jakiego typu jest data_seansu? Co znaczy '2025-12-31' dla kolumny z godziną?
+3. Przychód z biletów w grudniu (zł) - Jakiego typu jest data_seansu? Co znaczy '2025-12-31' dla kolumny z godziną?
 5. Posiadacze karty bez żadnego biletu w IV kwartale -  Czy w kolumnie klient_id w tabeli bilety są NULL-e? Co NOT IN robi z NULL-em na liście?
 6. Klienci bez adresu e-mail - Jak w SQL sprawdza się, czy wartość jest pusta?
 7. Bilety ulgowe i szkolne w Krakowie - W jakiej kolejności SQL czyta AND i OR?
