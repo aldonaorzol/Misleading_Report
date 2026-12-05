@@ -58,7 +58,7 @@ FROM (
 Insights:
 - This query takes all data, in accordance with the guidelines the report should contain only the last quarter.
 
-<img width="765" height="577" alt="image" src="https://github.com/user-attachments/assets/5cc657be-66d4-4c35-961a-d9bc81e21768" />
+<img width="405" height="535" alt="image" src="https://github.com/user-attachments/assets/37e264ed-0e0a-43ec-817a-aa722723d5b5" />
 
 To sum up:
 - Oliwier's query retrived underestimated result 20,3 because he used * 100 / end while quiery was being calculated without data after comma. As a result query shows wrong number. 
