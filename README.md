@@ -98,9 +98,24 @@ from kino.bilety
 SELECT *
 FROM bilety_cl;
 ```
+```
+create view seanse_clean as
+select
+seans_id,
+film_id,
+sala_id,
+cast (data_seansu as date) as data_seansu,
+cena_normalna
+from kino.seanse
+```
+
+<img width="447" height="321" alt="image" src="https://github.com/user-attachments/assets/53d919bd-7e88-44b9-b446-b04b37340d1b" />
+
+To sum up:
+- previous analityc didn't changed the data type on Date. So his results count every data from 1 december to 30 december. Due to the fact that column data_seansu had TIMESTAMP type, DBeaver omit record after 2025-12-31 00:00:00. 
 
 
-5. Posiadacze karty bez żadnego biletu w IV kwartale -  Czy w kolumnie klient_id w tabeli bilety są NULL-e? Co NOT IN robi z NULL-em na liście?
+4. Posiadacze karty bez żadnego biletu w IV kwartale -  Czy w kolumnie klient_id w tabeli bilety są NULL-e? Co NOT IN robi z NULL-em na liście?
 6. Klienci bez adresu e-mail - Jak w SQL sprawdza się, czy wartość jest pusta?
 7. Bilety ulgowe i szkolne w Krakowie - W jakiej kolejności SQL czyta AND i OR?
 8. Przychód z baru w IV kwartale (zł) - Ile wierszy powstaje dla seansu, który ma 40 biletów i 10 transakcji w barze?
