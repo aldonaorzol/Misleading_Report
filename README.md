@@ -115,15 +115,27 @@ To sum up:
 - previous analityc didn't changed the data type on Date. So his results count every data from 1 december to 30 december. Due to the fact that column data_seansu had TIMESTAMP type, DBeaver omit record after 2025-12-31 00:00:00. 
 
 
-4. Posiadacze karty bez żadnego biletu w IV kwartale -  Czy w kolumnie klient_id w tabeli bilety są NULL-e? Co NOT IN robi z NULL-em na liście?
-6. Klienci bez adresu e-mail - Jak w SQL sprawdza się, czy wartość jest pusta?
-7. Bilety ulgowe i szkolne w Krakowie - W jakiej kolejności SQL czyta AND i OR?
-8. Przychód z baru w IV kwartale (zł) - Ile wierszy powstaje dla seansu, który ma 40 biletów i 10 transakcji w barze?
-9. Seanse w grudniu bez ani jednego sprzedanego biletu - Jaką wartość ma b.data_zakupu w wierszu seansu, który nie ma żadnego biletu?
-10. Najlepsze kino IV kwartału: przychód z biletów (zł) - Czy nazwa kina jest unikalna? Sprawdź tabelę kino.kina.
-11. Udział biletów kupionych online (w %) - Jakie wartości są w kolumnie kanal? Sprawdź DISTINCT.
-12. Najpopularniejszy film kwartału (tytuł) - To zapytanie jest w porządku. Wpisz tytuł filmu.
-13. Rezerwacje grupowe w grudniu (liczba grup) - Jakiego typu jest data_wizyty? Jak porównuje się teksty?
+4. Posiadacze karty bez żadnego biletu w IV kwartale 
+
+```
+SELECT COUNT(*) AS bez_zakupu
+FROM kino.klienci
+WHERE klient_id NOT IN (SELECT klient_id FROM kino.bilety);
+```
+
+SQL interpretuje zapytanie Oliwiera tak klient_id <> NULL, NULL nie zwraca TRUE ani FALSE, tylko UNKNOWN.
+
+
+
+
+5. Klienci bez adresu e-mail - Jak w SQL sprawdza się, czy wartość jest pusta?
+6. Bilety ulgowe i szkolne w Krakowie - W jakiej kolejności SQL czyta AND i OR?
+7. Przychód z baru w IV kwartale (zł) - Ile wierszy powstaje dla seansu, który ma 40 biletów i 10 transakcji w barze?
+8. Seanse w grudniu bez ani jednego sprzedanego biletu - Jaką wartość ma b.data_zakupu w wierszu seansu, który nie ma żadnego biletu?
+9. Najlepsze kino IV kwartału: przychód z biletów (zł) - Czy nazwa kina jest unikalna? Sprawdź tabelę kino.kina.
+10. Udział biletów kupionych online (w %) - Jakie wartości są w kolumnie kanal? Sprawdź DISTINCT.
+11. Najpopularniejszy film kwartału (tytuł) - To zapytanie jest w porządku. Wpisz tytuł filmu.
+12. Rezerwacje grupowe w grudniu (liczba grup) - Jakiego typu jest data_wizyty? Jak porównuje się teksty?
 
 ## Tables
 BAR TABLE
