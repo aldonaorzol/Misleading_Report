@@ -65,7 +65,41 @@ To sum up:
  
 3. Przychód z biletów w grudniu (zł) - Jakiego typu jest data_seansu? Co znaczy '2025-12-31' dla kolumny z godziną?
 
-  
+Oliwier's  query and result 
+```
+SELECT SUM(b.cena) AS przychod_grudzien
+FROM kino.bilety AS b
+JOIN kino.seanse AS s ON s.seans_id = b.seans_id
+WHERE s.data_seansu BETWEEN '2025-12-01' AND '2025-12-31';
+```
+December revenue: 1990136.00
+
+Insights:
+- my first thought was I need to change data type because hours can badly impact my result,
+- also kanal column needs cleaning because there records like 'online', 'Online', 'ONLINE' so I unified them.
+
+```
+create view bilety_cl as
+with bilety_cl as (
+select 
+bilet_id,
+seans_id,
+klient_id,
+rodzaj,
+cena,
+cast (data_zakupu as date) as data_zakupu,
+case
+	when lower(kanal) = 'kasa' then 'Kasa'
+	when lower(kanal) = 'online' then 'Online'
+	else null
+end as kanal_cl
+from kino.bilety 
+)
+SELECT *
+FROM bilety_cl;
+```
+
+
 5. Posiadacze karty bez żadnego biletu w IV kwartale -  Czy w kolumnie klient_id w tabeli bilety są NULL-e? Co NOT IN robi z NULL-em na liście?
 6. Klienci bez adresu e-mail - Jak w SQL sprawdza się, czy wartość jest pusta?
 7. Bilety ulgowe i szkolne w Krakowie - W jakiej kolejności SQL czyta AND i OR?
