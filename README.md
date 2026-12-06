@@ -199,10 +199,36 @@ To sum up:
 I simplified the query and retrieved an appropriate result.
 
 8. Seanse w grudniu bez ani jednego sprzedanego biletu - Jaką wartość ma b.data_zakupu w wierszu seansu, który nie ma żadnego biletu?
+
+Oliwier's query and result:
+Result:
+Insight:
+Solution:
+To sum up:
 9. Najlepsze kino IV kwartału: przychód z biletów (zł) - Czy nazwa kina jest unikalna? Sprawdź tabelę kino.kina.
+Oliwier's query and result:
+Result:
+Insight:
+Solution:
+To sum up:
 10. Udział biletów kupionych online (w %) - Jakie wartości są w kolumnie kanal? Sprawdź DISTINCT.
+Oliwier's query and result:
+Result:
+Insight:
+Solution:
+To sum up:
 11. Najpopularniejszy film kwartału (tytuł) - To zapytanie jest w porządku. Wpisz tytuł filmu.
+Oliwier's query and result:
+Result:
+Insight:
+Solution:
+To sum up:
 12. Rezerwacje grupowe w grudniu (liczba grup) - Jakiego typu jest data_wizyty? Jak porównuje się teksty?
+Oliwier's query and result:
+Result:
+Insight:
+Solution:
+To sum up:
 
 ## Tables
 BAR TABLE
