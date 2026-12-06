@@ -150,7 +150,7 @@ Insight:
 To sum up:
 I used 'is null' to achieve an appropriate result. Before presenting the results of a report, it is worth asking whether the outcome is truly correct. Sometimes, a small error in a query can make a significant difference in the result.
 
-6. Bilety ulgowe i szkolne w Krakowie - W jakiej kolejności SQL czyta AND i OR?
+6. Discounted and Student Tickets in Kraków 
 
 Oliwier's query and result:
 ```
@@ -174,7 +174,30 @@ Solution:
 To sum up
 Using a subquery, I first count all student and discounted tickets, and only then do I filter the records by city.
 
-7. Przychód z baru w IV kwartale (zł) - Ile wierszy powstaje dla seansu, który ma 40 biletów i 10 transakcji w barze?
+7. Bar Revenue in Q4 (PLN)
+
+Oliwier's query and result:
+```
+SELECT
+ SUM(b.cena) AS przychod_bilety,
+ SUM(br.wartosc) AS przychod_bar
+FROM kino.seanse AS s
+JOIN kino.bilety AS b ON b.seans_id = s.seans_id
+JOIN kino.bar AS br ON br.seans_id = s.seans_id;
+```
+Revenue bar: 79646650.50
+Revenue tickets: 75382604.00 
+
+Insight:
+The result is incorrect because two tables containing multiple records for the same `seans_id` were joined, which led to a multiplication of rows and an inflation of the totals.
+
+Solution:
+
+<img width="359" height="353" alt="image" src="https://github.com/user-attachments/assets/e8ae60cd-68f1-468b-bee3-9995c3203f00" />
+
+To sum up:
+I simplified the query and retrieved an appropriate result.
+
 8. Seanse w grudniu bez ani jednego sprzedanego biletu - Jaką wartość ma b.data_zakupu w wierszu seansu, który nie ma żadnego biletu?
 9. Najlepsze kino IV kwartału: przychód z biletów (zł) - Czy nazwa kina jest unikalna? Sprawdź tabelę kino.kina.
 10. Udział biletów kupionych online (w %) - Jakie wartości są w kolumnie kanal? Sprawdź DISTINCT.
