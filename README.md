@@ -211,21 +211,34 @@ WHERE b.bilet_id IS NULL
 Result: 0
 
 Insight:
+The previous analyst referenced the table on the right in the 'where' clause and used data_zakupu instead of data_seansu, which skewed the result.
 
 Solution:
-SELECT COUNT(*) AS puste_seanse
-FROM kino.seanse AS s
-LEFT JOIN kino.bilety AS b ON b.seans_id = s.seans_id
-WHERE b.bilet_id IS NULL
- AND s.data_seansu >= '2025-12-01';
- 
+
+<img width="425" height="309" alt="image" src="https://github.com/user-attachments/assets/4593cb89-6c6b-4cd5-95f8-a99a6b8858fd" />
+
 To sum up:
+we can't use data_zakupu because then we calculate record with null value. So resulat will be always 0, and then left join works as a inner join. 
 
 9. Najlepsze kino IV kwartału: przychód z biletów (zł) - Czy nazwa kina jest unikalna? Sprawdź tabelę kino.kina.
+
 Oliwier's query and result:
-Result:
+```
+SELECT k.nazwa, SUM(b.cena) AS przychod
+FROM kino.bilety AS b
+JOIN kino.seanse AS s ON s.seans_id = b.seans_id
+JOIN kino.sale AS sa ON sa.sala_id = s.sala_id
+JOIN kino.kina AS k ON k.kino_id = sa.kino_id
+GROUP BY k.nazwa
+ORDER BY przychod DESC
+LIMIT 1;
+```
+Result: KinoPunkt Galeria 2213079.00
+
 Insight:
+
 Solution:
+
 To sum up:
 
 10. Udział biletów kupionych online (w %) - Jakie wartości są w kolumnie kanal? Sprawdź DISTINCT.
