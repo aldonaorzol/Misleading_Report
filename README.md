@@ -133,6 +133,23 @@ To sum up:
 
 
 5. Klienci bez adresu e-mail - Jak w SQL sprawdza się, czy wartość jest pusta?
+
+Previous version:
+```
+SELECT COUNT(*) AS bez_emaila
+FROM kino.klienci
+WHERE email = NULL;
+```
+result: 0
+
+Insight: 
+- equal is not appropriate for this case because null is a lack or unknown value. 
+
+<img width="179" height="262" alt="image" src="https://github.com/user-attachments/assets/1efe0b6d-2f9e-4dbe-9be9-40361b6e21a7" />
+
+To sum up:
+I used 'is null' to achieve an appropriate result. Before presenting the results of a report, it is worth asking whether the outcome is truly correct. Sometimes, a small error in a query can make a significant difference in the result.
+
 6. Bilety ulgowe i szkolne w Krakowie - W jakiej kolejności SQL czyta AND i OR?
 7. Przychód z baru w IV kwartale (zł) - Ile wierszy powstaje dla seansu, który ma 40 biletów i 10 transakcji w barze?
 8. Seanse w grudniu bez ani jednego sprzedanego biletu - Jaką wartość ma b.data_zakupu w wierszu seansu, który nie ma żadnego biletu?
