@@ -169,7 +169,7 @@ The issue with the query stems from the order of operator precedence. AND has a 
 
 Solution:
 
-<img width="406" height="483" alt="image" src="https://github.com/user-attachments/assets/7d0e15c4-3bb6-4600-8cd6-7f6fc38bb7a0" />
+<img width="406" height="416" alt="image" src="https://github.com/user-attachments/assets/e18be6bc-c788-45ef-8368-43ce141f4fc1" />
 
 To sum up
 Using a subquery, I first count all student and discounted tickets, and only then do I filter the records by city.
