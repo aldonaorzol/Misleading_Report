@@ -151,6 +151,29 @@ To sum up:
 I used 'is null' to achieve an appropriate result. Before presenting the results of a report, it is worth asking whether the outcome is truly correct. Sometimes, a small error in a query can make a significant difference in the result.
 
 6. Bilety ulgowe i szkolne w Krakowie - W jakiej kolejności SQL czyta AND i OR?
+
+Oliwier's query and result:
+```
+SELECT COUNT(*) AS ulgowe_szkolne_krakow
+FROM kino.bilety AS b
+JOIN kino.seanse AS s ON s.seans_id = b.seans_id
+JOIN kino.sale AS sa ON sa.sala_id = s.sala_id
+JOIN kino.kina AS k ON k.kino_id = sa.kino_id
+WHERE k.miasto = 'Kraków'
+AND b.rodzaj = 'ulgowy' OR b.rodzaj = 'szkolny';
+```
+Result: 14091
+
+Insight:
+The issue with the query stems from the order of operator precedence. AND has a higher priority than OR, which means the query counts all discounted tickets from Kraków, as well as all student tickets from every city.
+
+Solution:
+
+<img width="406" height="483" alt="image" src="https://github.com/user-attachments/assets/7d0e15c4-3bb6-4600-8cd6-7f6fc38bb7a0" />
+
+To sum up
+Using a subquery, I first count all student and discounted tickets, and only then do I filter the records by city.
+
 7. Przychód z baru w IV kwartale (zł) - Ile wierszy powstaje dla seansu, który ma 40 biletów i 10 transakcji w barze?
 8. Seanse w grudniu bez ani jednego sprzedanego biletu - Jaką wartość ma b.data_zakupu w wierszu seansu, który nie ma żadnego biletu?
 9. Najlepsze kino IV kwartału: przychód z biletów (zł) - Czy nazwa kina jest unikalna? Sprawdź tabelę kino.kina.
