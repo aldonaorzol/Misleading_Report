@@ -10,7 +10,9 @@ DBeaver, Copilot
 
 ### Schemas:
 
-<img width="802" height="631" alt="image" src="https://github.com/user-attachments/assets/a18df16b-c4d4-4b23-bafa-6cda9a7cddbd" />
+<img width="949" height="711" alt="image" src="https://github.com/user-attachments/assets/15ae7d89-fdfa-4642-a1e8-9a04f21186cf" />
+
+The database consists of eight tables describing a cinema chain: kina (cinemas), sale (halls), filmy (films), seanse (screenings), bilety (tickets), klienci (customers), bar (bar transactions) and rezerwacje_grupowe (group bookings).
 
 ### Data Profiling:
 
