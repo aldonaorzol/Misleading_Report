@@ -289,9 +289,22 @@ Olivier's result is correct. I put my solution above.
 
 12. Rezerwacje grupowe w grudniu (liczba grup) - Jakiego typu jest data_wizyty? Jak porównuje się teksty?
 Oliwier's query and result:
+```
+SELECT COUNT(*) AS grupy_grudzien
+FROM kino.rezerwacje_grupowe
+WHERE data_wizyty >= '01.12.2025'
+AND data_wizyty <= '31.12.2025';
+```
 Result:
 Insight:
+<img width="902" height="476" alt="image" src="https://github.com/user-attachments/assets/9d8215c4-31ff-4508-b210-fcde6bbb9c8a" />
+
+The first problem what I noticed is the data_wizyty column has TEXT values, so filtering on data in this form will give the wrong result.
+
 Solution:
+
+<img width="557" height="207" alt="image" src="https://github.com/user-attachments/assets/3ea897c3-311c-4a53-8c4a-27097de8384d" />
+
 To sum up:
 
 ## Tables
