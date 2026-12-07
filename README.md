@@ -220,7 +220,7 @@ Solution:
 To sum up:
 we can't use data_zakupu because then we calculate record with null value. So resulat will be always 0, and then left join works as a inner join. 
 
-9. Najlepsze kino IV kwartału: przychód z biletów (zł) - Czy nazwa kina jest unikalna? Sprawdź tabelę kino.kina.
+9. Best-performing cinema in Q4: ticket revenue (PLN)
 
 Oliwier's query and result:
 ```
@@ -237,9 +237,14 @@ Result: KinoPunkt Galeria 2213079.00
 
 Insight:  
 
+The value KinoPunkt Galeria is not distinct so person who received the report on this form won't be sure which point achieved the best revenue. 
+
 Solution:
 
+<img width="373" height="356" alt="image" src="https://github.com/user-attachments/assets/b0d600c6-9d7d-45e8-913f-c65a4da7fcd3" />
+
 To sum up:
+It was just a minor tweak. I change k.nazwa to k.miasto.
 
 10. Udział biletów kupionych online (w %) - Jakie wartości są w kolumnie kanal? Sprawdź DISTINCT.
 Oliwier's query and result:
