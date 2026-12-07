@@ -1,20 +1,23 @@
 
  <h1 align="center">MISLEADING REPORT</h1>
 
-## Purpose
-  
-The purpose of this analysis is to prepare a report for the Management Board based on documents produced by an employee who has just left the company. The previous analyst left behind a file containing 12 questions, on which the quarterly report for the board of the KinoPunkt cinema chain is based. 
+### Purpose:
+The purpose of this analysis is to prepare a report for the executive board based on documents produced by an employee who has just left the company. The previous analyst left behind a file containing 12 questions, on which the quarterly report of the KinoPunkt cinema chain is based. 
 Unfortunately, the database contains numerous errors and inconsistencies, so the data must be carefully prepared to ensure that the final report is reliable.
 
-The data covers the fourth quarter of 2025: from October 1 to December 31.
+### Time frame:
+The data covers the fourth quarter of 2025, from October 1 to December 31.
 
-## Schemas
+### Tools: 
+DBeaver, Copilot
+
+### Schemas:
 
 <img width="802" height="631" alt="image" src="https://github.com/user-attachments/assets/a18df16b-c4d4-4b23-bafa-6cda9a7cddbd" />
 
-## Data Profiling
+### Data Profiling:
 
-1. At first I verified whether all rows have been imported correctly.
+At first I verified whether all rows have been imported correctly.
 
 <img width="874" height="480" alt="image" src="https://github.com/user-attachments/assets/a82d1d44-f2a2-4d11-8b55-2864ebf7a6b1" />
 
@@ -23,20 +26,19 @@ The data covers the fourth quarter of 2025: from October 1 to December 31.
 
 As we can see, the numbers of rows are correct for every of the 8 tables. 
 
-Questions:
+<h2 align="center">Questions:</h2>
 
-1. Tickets sold in the fourth quarter.
+### 1. Total tickets sold in Q4
 
 Oliwier's query:
 ```
 SELECT COUNT(*) AS bilety
 FROM kino.bilety;
 ```
-Result: 
+Result: 195716
 
 Insight:
-
-I want to make sure there aren't any duplicated values.
+The query looks correct, but first I want to make sure there are no duplicate values.
 ```
 SELECT 
 count(*) as numer_of_records, 
@@ -44,11 +46,13 @@ count(distinct bilet_id) as unique_values
 FROM kino.bilety;
 ```
 
+Verifying:
 <img width="320" height="52" alt="image" src="https://github.com/user-attachments/assets/7017c47d-e96c-4acd-b15f-63b22c17ed60" />
 
-As we can see on the screenshot above data doesn't include duplicated values.
+To sum up:
+As we can see in the screenshot above, the data does not contain any duplicate values.
 
-2.  Average screening occupancy (in %)
+### 2. Average Screening Occupancy (%)
 Oliwier's query:
 ```
 SELECT ROUND(AVG(sprzedane * 100 / miejsca), 1) AS oblozenie_proc
@@ -60,16 +64,19 @@ FROM (
  GROUP BY s.seans_id, sa.liczba_miejsc
 ) AS x;
 ```
+Result: 20.3
 
-Insights:
-- This query takes all data, in accordance with the guidelines the report should contain only the last quarter.
+Insight:
+Since the query uses 100 rather than 100.0, the percentage calculation does not retain decimal places, reducing the accuracy of the result.
+
+Solution:
 
 <img width="405" height="535" alt="image" src="https://github.com/user-attachments/assets/37e264ed-0e0a-43ec-817a-aa722723d5b5" />
 
 To sum up:
-- Oliwier's query retrived underestimated result 20,3 because he used * 100 / end while quiery was being calculated without data after comma. As a result query shows wrong number. 
+The logic of the query is correct; however, the use of integer arithmetic (100 instead of 100.0) causes a loss of precision. This leads to an underestimated average screening occupancy and a result that does not fully reflect the actual occupancy rate.
  
-3. Przychód z biletów w grudniu (zł) - Jakiego typu jest data_seansu? Co znaczy '2025-12-31' dla kolumny z godziną?
+3. December Ticket Revenue (PLN)
 Oliwier's query:
 ```
 SELECT SUM(b.cena) AS przychod_grudzien
@@ -80,8 +87,8 @@ WHERE s.data_seansu BETWEEN '2025-12-01' AND '2025-12-31';
 December revenue: 1990136.00
 
 Insights:
-- my first thought was I need to change date type because hours can badly impact my result,
-- also the kanal column needs cleaning because there are records like 'online', 'Online', 'ONLINE' so I unified them.
+- My first concern was the date column, as the presence of time values could affect the accuracy of the December filtering.
+- The kanal column also required data cleaning because it contained inconsistent text values such as 'online', 'Online', and 'ONLINE'. These values were standardized before performing the analysis.
 
 ```
 create view bilety_cl as
@@ -114,10 +121,12 @@ cena_normalna
 from kino.seanse
 ```
 
+Solution:
+
 <img width="447" height="321" alt="image" src="https://github.com/user-attachments/assets/53d919bd-7e88-44b9-b446-b04b37340d1b" />
 
 To sum up:
-- previous analityc didn't changed the data type on Date. So his results count every data from 1 december to 30 december. Due to the fact that column data_seansu had TIMESTAMP type, DBeaver omit record after 2025-12-31 00:00:00. 
+The previous analyst did not take the TIMESTAMP data type into account when filtering the data. As a result, records from 31 December after 00:00:00 were excluded from the analysis. Consequently, the reported value is understated because not all screenings from the last day of the month were included.
 
 
 4. Cardholders with no tickets in the fourth quarter
@@ -127,14 +136,17 @@ SELECT COUNT(*) AS bez_zakupu
 FROM kino.klienci
 WHERE klient_id NOT IN (SELECT klient_id FROM kino.bilety);
 ```
+Result: 0
 
-SQL interpretuje zapytanie Oliwiera tak klient_id <> NULL, NULL nie zwraca TRUE ani FALSE, tylko UNKNOWN.
+Insight:
+SQL interprets Oliwier's condition as klient_id <> NULL. However, comparisons with NULL never return TRUE or FALSE; they return UNKNOWN. Since the WHERE clause only keeps rows for which the condition evaluates to TRUE, no records are returned.
 
+Solution:
 <img width="301" height="354" alt="image" src="https://github.com/user-attachments/assets/411d2765-087f-42a0-853a-69dd8deb78a0" />
 
 
 To sum up:
--I added a filter to exclude NULL values ​​in the subquery, which ensures the result is correct.
+I added a filter to exclude NULL values in the subquery, ensuring that the result is calculated correctly.
 
 
 5. Customers without an email address
@@ -316,7 +328,10 @@ create view rez_grup_cl as
 select rezerwacja_id, zamawiajacy, kino_id, cast (data_wizyty as date) as data_wizyty_cl, liczba_osob, tytul_filmu
 from kino.rezerwacje_grupowe
 ```
+<h2 align="center">Vizualization of results:</h2>
 
-
-
+1. Total tickets sold in Q4 - Result: 195716
+2. Average Screening Occupancy (%) - Result: 20.7
+3. December Ticket Revenue (PLN) - Result: 2059533.00
+4. Cardholders with no tickets in the fourth quarter - Result: 1283
 
