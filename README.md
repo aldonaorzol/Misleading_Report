@@ -14,16 +14,17 @@ DBeaver, Copilot
 
 The database consists of eight tables describing a cinema chain: kina (cinemas), sale (halls), filmy (films), seanse (screenings), bilety (tickets), klienci (customers), bar (bar transactions) and rezerwacje_grupowe (group bookings).
 
-### Data Profiling:
+### Import validation:
 
-At first I verified whether all rows have been imported correctly.
-
-<img width="874" height="480" alt="image" src="https://github.com/user-attachments/assets/a82d1d44-f2a2-4d11-8b55-2864ebf7a6b1" />
+Before any analysis, I checked that every table was loaded completely by comparing the row count of each table with the expected count from the data documentation. Result: all 8 tables match, 255,479 rows in total.
 
 <img width="151" height="184" alt="image" src="https://github.com/user-attachments/assets/9fed7139-00aa-40a9-86d2-1b54623d775f" />
 
+### What the profiling revealed about the data:
 
-As we can see, the numbers of rows are correct for every of the 8 tables. 
+bilety.klient_id is empty when a customer did not show a loyalty card, so tickets cannot always be linked to a customer.
+rezerwacje_grupowe.data_wizyty is stored as text in the DD.MM.YYYY format, so it needs to be repaired before any date filtering.
+
 
 <h2 align="center">Questions:</h2>
 
