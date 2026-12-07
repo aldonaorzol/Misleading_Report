@@ -26,9 +26,9 @@ As we can see, the numbers of rows are correct for every of the 8 tables.
 Questions:
 
 1. Tickets sold in the fourth quarter.
+Oliwier's query:
 
-I want to make sure there aren't any duplicated values. 
-
+I want to make sure there aren't any duplicated values.
 ```
 SELECT 
 count(*) as numer_of_records, 
@@ -41,9 +41,7 @@ FROM kino.bilety;
 As we can see on the screenshot above data doesn't include duplicated values.
 
 2.  Average screening occupancy (in %)
-
-Oliwier put below query:
-
+Oliwier's query:
 ```
 SELECT ROUND(AVG(sprzedane * 100 / miejsca), 1) AS oblozenie_proc
 FROM (
@@ -64,8 +62,7 @@ To sum up:
 - Oliwier's query retrived underestimated result 20,3 because he used * 100 / end while quiery was being calculated without data after comma. As a result query shows wrong number. 
  
 3. Przychód z biletów w grudniu (zł) - Jakiego typu jest data_seansu? Co znaczy '2025-12-31' dla kolumny z godziną?
-
-Oliwier's  query and result 
+Oliwier's query:
 ```
 SELECT SUM(b.cena) AS przychod_grudzien
 FROM kino.bilety AS b
@@ -116,7 +113,7 @@ To sum up:
 
 
 4. Cardholders with no tickets in the fourth quarter
-
+Oliwier's query:
 ```
 SELECT COUNT(*) AS bez_zakupu
 FROM kino.klienci
@@ -132,15 +129,15 @@ To sum up:
 -I added a filter to exclude NULL values ​​in the subquery, which ensures the result is correct.
 
 
-5. Klienci bez adresu e-mail - Jak w SQL sprawdza się, czy wartość jest pusta?
+5. Customers without an email address
 
-Previous version:
+Oliwier's query:
 ```
 SELECT COUNT(*) AS bez_emaila
 FROM kino.klienci
 WHERE email = NULL;
 ```
-result: 0
+Result: 0
 
 Insight: 
 - equal is not appropriate for this case because null is a lack or unknown value. 
@@ -152,7 +149,7 @@ I used 'is null' to achieve an appropriate result. Before presenting the results
 
 6. Discounted and Student Tickets in Kraków 
 
-Oliwier's query and result:
+Oliwier's query:
 ```
 SELECT COUNT(*) AS ulgowe_szkolne_krakow
 FROM kino.bilety AS b
@@ -175,8 +172,7 @@ To sum up
 Using a subquery, I first count all student and discounted tickets, and only then do I filter the records by city.
 
 7. Bar Revenue in Q4 (PLN)
-
-Oliwier's query and result:
+Oliwier's query:
 ```
 SELECT
  SUM(b.cena) AS przychod_bilety,
@@ -199,8 +195,7 @@ To sum up:
 I simplified the query and retrieved an appropriate result.
 
 8. Screenings in December with No Tickets Sold
-
-Oliwier's query and result:
+Oliwier's query:
 ```
 SELECT COUNT(*) AS puste_seanse
 FROM kino.seanse AS s
@@ -221,8 +216,7 @@ To sum up:
 we can't use data_zakupu because then we calculate record with null value. So resulat will be always 0, and then left join works as a inner join. 
 
 9. Best-performing cinema in Q4: ticket revenue (PLN)
-
-Oliwier's query and result:
+Oliwier's query:
 ```
 SELECT k.nazwa, SUM(b.cena) AS przychod
 FROM kino.bilety AS b
@@ -247,7 +241,7 @@ To sum up:
 It was just a minor tweak. I change k.nazwa to k.miasto.
 
 10. Share of tickets purchased online in %
-Oliwier's query and result:
+Oliwier's query:
 ```
 SELECT ROUND(100.0 * SUM(CASE WHEN kanal = 'online' THEN 1 ELSE 0 END) / COUNT(*), 1)
  AS udzial_online
@@ -265,7 +259,7 @@ To sum up:
 As a solution I used the bilety_cl view, which I have done before. I also wrote my own query to practise. 
 
 11. Most popular film of the quarter (title)
-Oliwier's query and result:
+Oliwier's query:
 ```
 SELECT f.tytul, COUNT(*) AS bilety
 FROM kino.bilety AS b
@@ -288,7 +282,7 @@ To sum up:
 Olivier's result is correct. I put my solution above. 
 
 12. Rezerwacje grupowe w grudniu (liczba grup) -  Jak porównuje się teksty?
-Oliwier's query and result:
+Oliwier's query:
 ```
 SELECT COUNT(*) AS grupy_grudzien
 FROM kino.rezerwacje_grupowe
