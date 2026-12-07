@@ -26,7 +26,15 @@ As we can see, the numbers of rows are correct for every of the 8 tables.
 Questions:
 
 1. Tickets sold in the fourth quarter.
+
 Oliwier's query:
+```
+SELECT COUNT(*) AS bilety
+FROM kino.bilety;
+```
+Result: 
+
+Insight:
 
 I want to make sure there aren't any duplicated values.
 ```
