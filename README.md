@@ -148,6 +148,7 @@ Solution:
 To sum up:
 I added a filter to exclude NULL values in the subquery, ensuring that the result is calculated correctly.
 
+NOTE: bilety.klient_id is empty (NULL) when a customer did not show a loyalty card, so not every ticket can be linked to a customer.
 
 ### 5. Customers without an email address
 
