@@ -330,20 +330,7 @@ Solution:
 To sum up:
 My query counts all visits in December 2025 using the cleaned column data_wizyty_cl. Because the dates are now in a proper, comparable format, the range filter works chronologically and returns a reliable result, unlike the earlier text-based comparison, which produced misleading values.
 
-
-
-
-1. Total tickets sold in Q4 - Result: 195716
-2. Average Screening Occupancy (%) - Result: 20.7
-3. December Ticket Revenue (PLN) - Result: 2059533.00
-4. Cardholders with no tickets in the fourth quarter - Result: 1283
-5. Customers without an email address - Result: 911
-6. Discounted and Student Tickets in Kraków - Result: 11780
-7. Bar Revenue in Q4 (PLN) - Result: 1544752
-8. Screenings in December with No Tickets Sold - Result: 56
-9. Best-performing cinema in Q4: ticket revenue (PLN) - Result: 1518876
-10. Share of tickets purchased online in % - Result: 55,9
-11. Most popular film of the quarter (title) - Result: 'Pan Bąbel ratuje święta'
-12. Group Reservations in December (Number of Groups) - Result: 21
-
 <h2 align="center">Vizualization of results:</h2>
+
+<img width="944" height="815" alt="image" src="https://github.com/user-attachments/assets/8404a441-3fb6-4dda-befe-bff21080e493" />
+
