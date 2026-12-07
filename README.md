@@ -246,12 +246,23 @@ Solution:
 To sum up:
 It was just a minor tweak. I change k.nazwa to k.miasto.
 
-10. Udział biletów kupionych online (w %) - Jakie wartości są w kolumnie kanal? Sprawdź DISTINCT.
+10. Share of tickets purchased online in %
 Oliwier's query and result:
-Result:
-Insight:
+```
+SELECT ROUND(100.0 * SUM(CASE WHEN kanal = 'online' THEN 1 ELSE 0 END) / COUNT(*), 1)
+ AS udzial_online
+FROM kino.bilety;
+```
+Result: 30.9
+
+Insight: 
+There were inconsistent values in the bilety table like 'ONLINE', 'Online' and 'online', so the query above didn't count appropriately. 
 Solution:
+
+<img width="855" height="238" alt="image" src="https://github.com/user-attachments/assets/5a954545-6bc7-4a1a-9f07-bad0e1cfffe8" />
+
 To sum up:
+As a solution I used the bilety_cl view, which I have done before. I also wrote my own query to practise. 
 
 11. Najpopularniejszy film kwartału (tytuł) - To zapytanie jest w porządku. Wpisz tytuł filmu.
 Oliwier's query and result:
