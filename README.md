@@ -22,7 +22,7 @@ Before any analysis, I checked that every table was loaded completely by compari
 ### What the profiling revealed about the data:
 
 - bilety.klient_id is empty when a customer did not show a loyalty card, so tickets cannot always be linked to a customer.
-- rezerwacje_grupowe and data_wizyty is stored as text in the DD.MM.YYYY format, so it needs to be repaired before any date filtering.
+- rezerwacje_grupowe.data_wizyty is stored as text in the DD.MM.YYYY format, so it needs to be repaired before any date filtering.
 
 
 <h2 align="center">Questions:</h2>
