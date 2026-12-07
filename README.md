@@ -9,10 +9,9 @@ Unfortunately, the database contains numerous errors and inconsistencies, so the
 DBeaver, Copilot
 
 ### Schema:
+The database consists of eight tables describing a cinema chain: kina (cinemas), sale (halls), filmy (films), seanse (screenings), bilety (tickets), klienci (customers), bar (bar transactions) and rezerwacje_grupowe (group bookings).
 
 <img width="949" height="711" alt="image" src="https://github.com/user-attachments/assets/15ae7d89-fdfa-4642-a1e8-9a04f21186cf" />
-
-The database consists of eight tables describing a cinema chain: kina (cinemas), sale (halls), filmy (films), seanse (screenings), bilety (tickets), klienci (customers), bar (bar transactions) and rezerwacje_grupowe (group bookings).
 
 ### Import validation:
 
