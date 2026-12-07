@@ -76,7 +76,7 @@ Solution:
 To sum up:
 The logic of the query is correct; however, the use of integer arithmetic (100 instead of 100.0) causes a loss of precision. This leads to an underestimated average screening occupancy and a result that does not fully reflect the actual occupancy rate.
  
-3. December Ticket Revenue (PLN)
+### 3. December Ticket Revenue (PLN)
 Oliwier's query:
 ```
 SELECT SUM(b.cena) AS przychod_grudzien
@@ -84,7 +84,7 @@ FROM kino.bilety AS b
 JOIN kino.seanse AS s ON s.seans_id = b.seans_id
 WHERE s.data_seansu BETWEEN '2025-12-01' AND '2025-12-31';
 ```
-December revenue: 1990136.00
+Result: 1990136.00
 
 Insights:
 - My first concern was the date column, as the presence of time values could affect the accuracy of the December filtering.
@@ -129,7 +129,7 @@ To sum up:
 The previous analyst did not take the TIMESTAMP data type into account when filtering the data. As a result, records from 31 December after 00:00:00 were excluded from the analysis. Consequently, the reported value is understated because not all screenings from the last day of the month were included.
 
 
-4. Cardholders with no tickets in the fourth quarter
+### 4. Cardholders with no tickets in the fourth quarter
 Oliwier's query:
 ```
 SELECT COUNT(*) AS bez_zakupu
@@ -149,7 +149,7 @@ To sum up:
 I added a filter to exclude NULL values in the subquery, ensuring that the result is calculated correctly.
 
 
-5. Customers without an email address
+### 5. Customers without an email address
 
 Oliwier's query:
 ```
@@ -160,14 +160,14 @@ WHERE email = NULL;
 Result: 0
 
 Insight: 
-- equal is not appropriate for this case because null is a lack or unknown value. 
+The equality operator is not appropriate in this case because NULL represents a missing or unknown value rather than an actual value.
 
 <img width="179" height="262" alt="image" src="https://github.com/user-attachments/assets/1efe0b6d-2f9e-4dbe-9be9-40361b6e21a7" />
 
 To sum up:
-I used 'is null' to achieve an appropriate result. Before presenting the results of a report, it is worth asking whether the outcome is truly correct. Sometimes, a small error in a query can make a significant difference in the result.
+I used IS NULL instead of the equality operator to correctly identify missing values. This example highlights the importance of validating query results before presenting them in a report. Even a small mistake in SQL logic can lead to significantly incorrect conclusions.
 
-6. Discounted and Student Tickets in Kraków 
+### 6. Discounted and Student Tickets in Kraków 
 
 Oliwier's query:
 ```
@@ -182,16 +182,16 @@ AND b.rodzaj = 'ulgowy' OR b.rodzaj = 'szkolny';
 Result: 14091
 
 Insight:
-The issue with the query stems from the order of operator precedence. AND has a higher priority than OR, which means the query counts all discounted tickets from Kraków, as well as all student tickets from every city.
+The issue with the query stems from operator precedence. Since AND has a higher priority than OR, SQL evaluates the conditions in an unintended order. As a result, the query returns all discounted tickets from Kraków as well as all student tickets from every city, leading to an incorrect result.
 
 Solution:
 
 <img width="406" height="416" alt="image" src="https://github.com/user-attachments/assets/e18be6bc-c788-45ef-8368-43ce141f4fc1" />
 
 To sum up
-Using a subquery, I first count all student and discounted tickets, and only then do I filter the records by city.
+I separated the ticket type filtering from the city filtering by using a subquery. First, I identified all student and discounted tickets, and then I counted only those sold in Kraków. This approach eliminates any ambiguity related to operator precedence and ensures that the result aligns with the business requirement.
 
-7. Bar Revenue in Q4 (PLN)
+### 7. Bar Revenue in Q4 (PLN)
 Oliwier's query:
 ```
 SELECT
@@ -214,7 +214,7 @@ Solution:
 To sum up:
 I simplified the query and retrieved an appropriate result.
 
-8. Screenings in December with No Tickets Sold
+### 8. Screenings in December with No Tickets Sold
 Oliwier's query:
 ```
 SELECT COUNT(*) AS puste_seanse
@@ -235,7 +235,7 @@ Solution:
 To sum up:
 we can't use data_zakupu because then we calculate record with null value. So resulat will be always 0, and then left join works as a inner join. 
 
-9. Best-performing cinema in Q4: ticket revenue (PLN)
+### 9. Best-performing cinema in Q4: ticket revenue (PLN)
 Oliwier's query:
 ```
 SELECT k.nazwa, SUM(b.cena) AS przychod
@@ -260,7 +260,7 @@ Solution:
 To sum up:
 It was just a minor tweak. I change k.nazwa to k.miasto.
 
-10. Share of tickets purchased online in %
+### 10. Share of tickets purchased online in %
 Oliwier's query:
 ```
 SELECT ROUND(100.0 * SUM(CASE WHEN kanal = 'online' THEN 1 ELSE 0 END) / COUNT(*), 1)
@@ -278,7 +278,7 @@ Solution:
 To sum up:
 As a solution I used the bilety_cl view, which I have done before. I also wrote my own query to practise. 
 
-11. Most popular film of the quarter (title)
+### 11. Most popular film of the quarter (title)
 Oliwier's query:
 ```
 SELECT f.tytul, COUNT(*) AS bilety
@@ -301,7 +301,7 @@ Solution:
 To sum up:
 Olivier's result is correct. I put my solution above. 
 
-12. Rezerwacje grupowe w grudniu (liczba grup) -  Jak porównuje się teksty?
+### 12. Rezerwacje grupowe w grudniu (liczba grup) -  Jak porównuje się teksty?
 Oliwier's query:
 ```
 SELECT COUNT(*) AS grupy_grudzien
@@ -334,4 +334,6 @@ from kino.rezerwacje_grupowe
 2. Average Screening Occupancy (%) - Result: 20.7
 3. December Ticket Revenue (PLN) - Result: 2059533.00
 4. Cardholders with no tickets in the fourth quarter - Result: 1283
+5. Customers without an email address - Result: 911
+6. Discounted and Student Tickets in Kraków - Result: 11780
 
