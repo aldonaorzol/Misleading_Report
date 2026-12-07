@@ -5,9 +5,6 @@
 The purpose of this analysis is to prepare a report for the executive board based on documents produced by an employee who has just left the company. The previous analyst left behind a file containing 12 questions, on which the quarterly report of the KinoPunkt cinema chain is based. 
 Unfortunately, the database contains numerous errors and inconsistencies, so the data must be carefully prepared to ensure that the final report is reliable.
 
-### Time frame:
-The data covers the fourth quarter of 2025, from October 1 to December 31.
-
 ### Tools: 
 DBeaver, Copilot
 
@@ -201,18 +198,19 @@ FROM kino.seanse AS s
 JOIN kino.bilety AS b ON b.seans_id = s.seans_id
 JOIN kino.bar AS br ON br.seans_id = s.seans_id;
 ```
+Result:
 Revenue bar: 79646650.50
 Revenue tickets: 75382604.00 
 
 Insight:
-The result is incorrect because two tables containing multiple records for the same `seans_id` were joined, which led to a multiplication of rows and an inflation of the totals.
+The result is incorrect because the query joins two tables that contain multiple records per seans_id. This creates a many-to-many relationship, causing rows to be duplicated and artificially inflating the aggregated values.
 
 Solution:
 
 <img width="359" height="353" alt="image" src="https://github.com/user-attachments/assets/e8ae60cd-68f1-468b-bee3-9995c3203f00" />
 
 To sum up:
-I simplified the query and retrieved an appropriate result.
+The original query unnecessarily joined tables at the screening level, which led to duplicated rows and inflated revenue figures. By aggregating ticket and bar revenue separately, I eliminated the duplication issue and obtained an accurate result.
 
 ### 8. Screenings in December with No Tickets Sold
 Oliwier's query:
@@ -226,14 +224,14 @@ WHERE b.bilet_id IS NULL
 Result: 0
 
 Insight:
-The previous analyst referenced the table on the right in the 'where' clause and used data_zakupu instead of data_seansu, which skewed the result.
+The previous analyst applied a filter on a column from the right side of a LEFT JOIN in the WHERE clause, effectively turning the join into an INNER JOIN. In addition, the query filtered by data_zakupu instead of data_seansu, which resulted in an incorrect count.
 
 Solution:
 
 <img width="425" height="309" alt="image" src="https://github.com/user-attachments/assets/4593cb89-6c6b-4cd5-95f8-a99a6b8858fd" />
 
 To sum up:
-we can't use data_zakupu because then we calculate record with null value. So resulat will be always 0, and then left join works as a inner join. 
+We cannot use data_zakupu in this case because screenings without ticket sales have no corresponding records in the bilety table. As a result, filtering on data_zakupu would exclude these rows, causing the LEFT JOIN to behave like an INNER JOIN and preventing empty screenings from being counted.
 
 ### 9. Best-performing cinema in Q4: ticket revenue (PLN)
 Oliwier's query:
@@ -250,15 +248,14 @@ LIMIT 1;
 Result: KinoPunkt Galeria 2213079.00
 
 Insight:  
-
-The value KinoPunkt Galeria is not distinct so person who received the report on this form won't be sure which point achieved the best revenue. 
+The value "KinoPunkt Galeria" is not unique, making the result ambiguous. As a result, the report recipient cannot determine which specific location generated the highest revenue.
 
 Solution:
 
 <img width="373" height="356" alt="image" src="https://github.com/user-attachments/assets/b0d600c6-9d7d-45e8-913f-c65a4da7fcd3" />
 
 To sum up:
-It was just a minor tweak. I change k.nazwa to k.miasto.
+This was a minor adjustment. I replaced k.nazwa with k.miasto to make the result unambiguous and clearly identify the location with the highest revenue.
 
 ### 10. Share of tickets purchased online in %
 Oliwier's query:
@@ -270,13 +267,14 @@ FROM kino.bilety;
 Result: 30.9
 
 Insight: 
-There were inconsistent values in the bilety table like 'ONLINE', 'Online' and 'online', so the query above didn't count appropriately. 
+The bilety table contained inconsistent text values such as 'ONLINE', 'Online', and 'online'. Because the query did not account for these variations, it failed to capture all online ticket sales and produced an inaccurate result.
+
 Solution:
 
 <img width="855" height="238" alt="image" src="https://github.com/user-attachments/assets/5a954545-6bc7-4a1a-9f07-bad0e1cfffe8" />
 
 To sum up:
-As a solution I used the bilety_cl view, which I have done before. I also wrote my own query to practise. 
+To address the data quality issues, I used the bilety_cl view that I had previously created to standardize the kanal values and clean the date field. This ensured that all online ticket sales were counted consistently, regardless of differences in text formatting. Additionally, I wrote my own query to calculate the percentage of online ticket sales as a way to validate the result and strengthen my SQL skills.
 
 ### 11. Most popular film of the quarter (title)
 Oliwier's query:
@@ -292,16 +290,16 @@ LIMIT 1;
 Result: Pan Bąbel ratuje święta 47566
 
 Insight:
-At fist sight query looks proprly but I decide to write my own query to verify the result a second time. 
+At first glance, the query appeared to be correct. However, I decided to write my own query to independently verify the result and ensure its accuracy.
 
 Solution:
 
 <img width="363" height="267" alt="image" src="https://github.com/user-attachments/assets/5fdd9741-07c6-4d65-9a81-57ad769dafbd" />
 
 To sum up:
-Olivier's result is correct. I put my solution above. 
+Oliwier's result is correct. To validate the calculation, I developed an alternative solution, which produced the same outcome and confirmed the accuracy of the analysis.
 
-### 12. Rezerwacje grupowe w grudniu (liczba grup) -  Jak porównuje się teksty?
+### 12. Group Reservations in December (Number of Groups)
 Oliwier's query:
 ```
 SELECT COUNT(*) AS grupy_grudzien
@@ -309,26 +307,31 @@ FROM kino.rezerwacje_grupowe
 WHERE data_wizyty >= '01.12.2025'
 AND data_wizyty <= '31.12.2025';
 ```
-Result:
+Result: 66
+
 Insight:
+
 <img width="902" height="476" alt="image" src="https://github.com/user-attachments/assets/9d8215c4-31ff-4508-b210-fcde6bbb9c8a" />
 
-I noticed is the data_wizyty column has TEXT values, so filtering on data in this form will give the wrong result.
-The most important problem is SQL then compares the character strings alphabetically, character by character, based on their character codes. As a result, we received the misleading values instead of an error pop-up. 
+I noticed that the data_wizyty column stores its values as TEXT, so filtering on dates in this form returns incorrect results. The key problem is that SQL compares text values as character strings, alphabetically and character by character, based on their character codes, rather than chronologically. As a result, the query returned misleading rows instead of raising an error.
 
-Solution:
-
-<img width="557" height="207" alt="image" src="https://github.com/user-attachments/assets/3ea897c3-311c-4a53-8c4a-27097de8384d" />
-
-To sum up:
-I created the rez_grup_cl view because I didn't want to change the source data. This will make it possible to conduct a future audit.
+I created the rez_grup_cl view instead of modifying the source data, which preserves the original records and makes a future audit possible.
 
 ```
 create view rez_grup_cl as
 select rezerwacja_id, zamawiajacy, kino_id, cast (data_wizyty as date) as data_wizyty_cl, liczba_osob, tytul_filmu
 from kino.rezerwacje_grupowe
 ```
-<h2 align="center">Vizualization of results:</h2>
+
+Solution:
+
+<img width="557" height="207" alt="image" src="https://github.com/user-attachments/assets/3ea897c3-311c-4a53-8c4a-27097de8384d" />
+
+To sum up:
+My query counts all visits in December 2025 using the cleaned column data_wizyty_cl. Because the dates are now in a proper, comparable format, the range filter works chronologically and returns a reliable result, unlike the earlier text-based comparison, which produced misleading values.
+
+
+
 
 1. Total tickets sold in Q4 - Result: 195716
 2. Average Screening Occupancy (%) - Result: 20.7
@@ -336,4 +339,11 @@ from kino.rezerwacje_grupowe
 4. Cardholders with no tickets in the fourth quarter - Result: 1283
 5. Customers without an email address - Result: 911
 6. Discounted and Student Tickets in Kraków - Result: 11780
+7. Bar Revenue in Q4 (PLN) - Result: 1544752
+8. Screenings in December with No Tickets Sold - Result: 56
+9. Best-performing cinema in Q4: ticket revenue (PLN) - Result: 1518876
+10. Share of tickets purchased online in % - Result: 55,9
+11. Most popular film of the quarter (title) - Result: 'Pan Bąbel ratuje święta'
+12. Group Reservations in December (Number of Groups) - Result: 21
 
+<h2 align="center">Vizualization of results:</h2>
