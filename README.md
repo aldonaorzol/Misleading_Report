@@ -235,7 +235,7 @@ LIMIT 1;
 ```
 Result: KinoPunkt Galeria 2213079.00
 
-Insight:
+Insight:  
 
 Solution:
 
