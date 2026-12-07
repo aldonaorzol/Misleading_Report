@@ -301,7 +301,7 @@ Solution:
 <img width="363" height="267" alt="image" src="https://github.com/user-attachments/assets/5fdd9741-07c6-4d65-9a81-57ad769dafbd" />
 
 To sum up:
-Oliwier's result is correct. To validate the calculation, I developed an alternative solution, which produced the same outcome and confirmed the accuracy of the analysis.
+Oliwier's result is correct. The tickets table covers Q4 only, so no date filter is needed.
 
 ### 12. Group Reservations in December (Number of Groups)
 Oliwier's query:
