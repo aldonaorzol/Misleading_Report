@@ -264,7 +264,7 @@ Solution:
 To sum up:
 As a solution I used the bilety_cl view, which I have done before. I also wrote my own query to practise. 
 
-11. Najpopularniejszy film kwartału (tytuł) - To zapytanie jest w porządku. Wpisz tytuł filmu.
+11. Most popular film of the quarter (title)
 Oliwier's query and result:
 ```
 SELECT f.tytul, COUNT(*) AS bilety
@@ -287,7 +287,7 @@ Solution:
 To sum up:
 Olivier's result is correct. I put my solution above. 
 
-12. Rezerwacje grupowe w grudniu (liczba grup) - Jakiego typu jest data_wizyty? Jak porównuje się teksty?
+12. Rezerwacje grupowe w grudniu (liczba grup) -  Jak porównuje się teksty?
 Oliwier's query and result:
 ```
 SELECT COUNT(*) AS grupy_grudzien
@@ -299,78 +299,22 @@ Result:
 Insight:
 <img width="902" height="476" alt="image" src="https://github.com/user-attachments/assets/9d8215c4-31ff-4508-b210-fcde6bbb9c8a" />
 
-The first problem what I noticed is the data_wizyty column has TEXT values, so filtering on data in this form will give the wrong result.
+I noticed is the data_wizyty column has TEXT values, so filtering on data in this form will give the wrong result.
+The most important problem is SQL then compares the character strings alphabetically, character by character, based on their character codes. As a result, we received the misleading values instead of an error pop-up. 
 
 Solution:
 
 <img width="557" height="207" alt="image" src="https://github.com/user-attachments/assets/3ea897c3-311c-4a53-8c4a-27097de8384d" />
 
 To sum up:
+I created the rez_grup_cl view because I didn't want to change the source data. This will make it possible to conduct a future audit.
 
-## Tables
-BAR TABLE
-- transakcja_id INT 4 - Primary Key
-- seans_id INT 4
-- wartosc NUMERIC (7,2)
-- data_transakcji TIMESTAMP
+```
+create view rez_grup_cl as
+select rezerwacja_id, zamawiajacy, kino_id, cast (data_wizyty as date) as data_wizyty_cl, liczba_osob, tytul_filmu
+from kino.rezerwacje_grupowe
+```
 
-BILETY TABLE
-- bilet_id INT 4 - Primary Key
-- seans_id INT 4
-- klient_id INT 4 (ma wartości po przecinku do poprawy)
-- rodzaj TEXT
-- cena NUMERIC (6,2)
-- kanal TEXT
-- data_zakupu TIMESTAMP
-
-FILMY TABLE
-- film_id INT 4 - Primary Key
-- tytul TEXT
-- gatunek TEXT
-- czas_trwania_min INT 4
-- data_premiery DATE
-- kategoria_wiekowa TEXT
-
-KINA TABLE
-- kino_id INT 4 - Primary Key
-- nazwa TEXT
-- miasto TEXT
-- data_otwarcia DATE
-
-KLIENCI TABLE
-- klient_id INT 4 - Primary Key
-- imie TEXT
-- nazwisko TEXT
-- email TEXT
-- telefon TEXT
-- maisto TEXT
-- data_zalozenia_karty DATE
-
-ODPOWIEDZI TABLE 
-- pytanie INT 4 - Primary key
-- skrot TEXT -  wartości mają format MD5.
-- wskazowka TEXT
-
-REZERWACJE_GRUPOWE TABLE
-- rezerwaca_id INT 4 - Primary Key
-- zamawiajacy TEXT
-- kino_id INT 4
-- data_wizyty TEXT - do poprawy zmiana na date
-- liczba_osob INT 4
-- tytul_filmu TEXT
-
-SALE TABLE
-- sala_id INT 4 - Primary Key
-- kino_id INT 4
-- nazwa TEXT
-- liczba_miejsc INT 4
-
-SEANSE TABLE
-- seans_id INT 4 - Primary Key
-- film_id INT 4
-- sala_id INT 4
-- data_seansu TIMESTAMP
-- cena_normalna NUMERIC (6,2)
 
 
 
