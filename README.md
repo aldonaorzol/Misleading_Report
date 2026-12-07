@@ -266,11 +266,26 @@ As a solution I used the bilety_cl view, which I have done before. I also wrote 
 
 11. Najpopularniejszy film kwartału (tytuł) - To zapytanie jest w porządku. Wpisz tytuł filmu.
 Oliwier's query and result:
-Result:
-Insight:
-Solution:
-To sum up:
+```
+SELECT f.tytul, COUNT(*) AS bilety
+FROM kino.bilety AS b
+JOIN kino.seanse AS s ON s.seans_id = b.seans_id
+JOIN kino.filmy AS f ON f.film_id = s.film_id
+GROUP BY f.film_id, f.tytul
+ORDER BY bilety DESC
+LIMIT 1;
+```
+Result: Pan Bąbel ratuje święta 47566
 
+Insight:
+At fist sight query looks proprly but I decide to write my own query to verify the result a second time. 
+
+Solution:
+
+<img width="363" height="267" alt="image" src="https://github.com/user-attachments/assets/5fdd9741-07c6-4d65-9a81-57ad769dafbd" />
+
+To sum up:
+Olivier's result is correct. I put my solution above. 
 
 12. Rezerwacje grupowe w grudniu (liczba grup) - Jakiego typu jest data_wizyty? Jak porównuje się teksty?
 Oliwier's query and result:
