@@ -8,7 +8,7 @@ Unfortunately, the database contains numerous errors and inconsistencies, so the
 ### Tools: 
 DBeaver, Copilot
 
-### Schemas:
+### Schema:
 
 <img width="949" height="711" alt="image" src="https://github.com/user-attachments/assets/15ae7d89-fdfa-4642-a1e8-9a04f21186cf" />
 
@@ -41,7 +41,7 @@ Insight:
 The query looks correct, but first I want to make sure there are no duplicate values.
 ```
 SELECT 
-count(*) as numer_of_records, 
+count(*) as number_of_records, 
 count(distinct bilet_id) as unique_values
 FROM kino.bilety;
 ```
@@ -71,7 +71,7 @@ Since the query uses 100 rather than 100.0, the percentage calculation does not 
 
 Solution:
 
-<img width="405" height="535" alt="image" src="https://github.com/user-attachments/assets/37e264ed-0e0a-43ec-817a-aa722723d5b5" />
+<img width="405" height="535" alt="image" src="https://github.com/user-attachments/assets/37e264ed-0e0a-43ec-17a-aa722723d5b5" />
 
 To sum up:
 The logic of the query is correct; however, the use of integer arithmetic (100 instead of 100.0) causes a loss of precision. This leads to an underestimated average screening occupancy and a result that does not fully reflect the actual occupancy rate.
@@ -235,7 +235,7 @@ Solution:
 <img width="425" height="309" alt="image" src="https://github.com/user-attachments/assets/4593cb89-6c6b-4cd5-95f8-a99a6b8858fd" />
 
 To sum up:
-We cannot use data_zakupu in this case because screenings without ticket sales have no corresponding records in the bilety table. As a result, filtering on data_zakupu would exclude these rows, causing the LEFT JOIN to behave like an INNER JOIN and preventing empty screenings from being counted.
+I cannot use data_zakupu in this case because screenings without ticket sales have no corresponding records in the bilety table. As a result, filtering on data_zakupu would exclude these rows, causing the LEFT JOIN to behave like an INNER JOIN and preventing empty screenings from being counted.
 
 ### 9. Best-performing cinema in Q4: ticket revenue (PLN)
 Oliwier's query:
@@ -334,7 +334,7 @@ Solution:
 To sum up:
 My query counts all visits in December 2025 using the cleaned column data_wizyty_cl. Because the dates are now in a proper, comparable format, the range filter works chronologically and returns a reliable result, unlike the earlier text-based comparison, which produced misleading values.
 
-<h2 align="center">Vizualization of results:</h2>
+<h2 align="center">Visualization of results:</h2>
 
 <img width="944" height="815" alt="image" src="https://github.com/user-attachments/assets/8404a441-3fb6-4dda-befe-bff21080e493" />
 
