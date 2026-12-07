@@ -294,7 +294,7 @@ LIMIT 1;
 Result: Pan Bąbel ratuje święta 47566
 
 Insight:
-At first glance, the query appeared to be correct. However, I decided to write my own query to independently verify the result and ensure its accuracy.
+At first glance, the query appeared to be correct. However, I decided to verify the result and ensure its accuracy.
 
 Solution:
 
