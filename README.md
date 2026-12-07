@@ -278,7 +278,7 @@ Solution:
 <img width="855" height="238" alt="image" src="https://github.com/user-attachments/assets/5a954545-6bc7-4a1a-9f07-bad0e1cfffe8" />
 
 To sum up:
-To address the data quality issues, I used the bilety_cl view that I had previously created to standardize the kanal values and clean the date field. This ensured that all online ticket sales were counted consistently, regardless of differences in text formatting. Additionally, I wrote my own query to calculate the percentage of online ticket sales as a way to validate the result and strengthen my SQL skills.
+To address the data quality issues, I used the bilety_cl view that I had created earlier to standardize the kanal values and clean the date field. This ensured that all online ticket sales were counted consistently, regardless of differences in text formatting. As a result, the share of online tickets is 55.9%, compared with 30.9% in the original query, which missed the variants Online and ONLINE.
 
 ### 11. Most popular film of the quarter (title)
 Oliwier's query:
