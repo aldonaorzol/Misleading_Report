@@ -1,0 +1,183 @@
+Query Misleading Report
+
+----- verifying amount of rows
+
+select COUNT(*) 
+from kino.kina
+union all
+select COUNT(*) 
+from kino.sale
+union all
+select COUNT(*) 
+from kino.filmy
+union all
+select COUNT(*) 
+from kino.seanse
+union all
+select COUNT(*) 
+from kino.klienci
+union all
+select COUNT(*) 
+from kino.bilety
+union all
+select COUNT(*) 
+from kino.bar
+union all
+select COUNT(*) 
+from kino.rezerwacje_grupowe
+
+------ verifying is there dupliated values
+
+SELECT 
+count(*) as numer_of_records, 
+count(distinct bilet_id) as unique_values
+FROM kino.bilety;
+
+---------------------- no. 1 - Total tickets sold in Q4
+SELECT COUNT(*) AS bilety
+FROM kino.bilety;
+
+
+------- verifying that kolumn cena_normalna has consistant values
+
+select distinct cena_normalna
+from kino.seanse
+
+------------ no. 2 - Average Screening Occupancy (%)
+
+SELECT ROUND(
+    AVG(sprzedane * 100.0 / miejsca),
+    1
+) AS oblozenie_proc
+FROM (
+    SELECT
+        s.seans_id,
+        sa.liczba_miejsc AS miejsca,
+        COUNT(b.bilet_id) AS sprzedane
+    FROM kino.seanse s
+    JOIN kino.sale sa
+        ON sa.sala_id = s.sala_id
+    LEFT JOIN kino.bilety b
+        ON b.seans_id = s.seans_id
+    WHERE EXTRACT(MONTH FROM s.data_seansu) IN (10, 11, 12)
+    GROUP BY
+        s.seans_id,
+        sa.liczba_miejsc
+) x;
+
+----------------------- cleaning table ticket 
+create view bilety_cl as
+with bilety_cl as (
+select 
+bilet_id,
+seans_id,
+klient_id,
+rodzaj,
+cena,
+cast (data_zakupu as date) as data_zakupu,
+case
+	when lower(kanal) = 'kasa' then 'Kasa'
+	when lower(kanal) = 'online' then 'Online'
+	else null
+end as kanal_cl
+from kino.bilety 
+)
+SELECT *
+FROM bilety_cl;
+
+------------------------ cleaning table showtimes table
+
+create view seanse_clean as
+select
+seans_id,
+film_id,
+sala_id,
+cast (data_seansu as date) as data_seansu,
+cena_normalna
+from kino.seanse
+
+----------------- no. 3 - December Ticket Revenue (PLN)
+
+select sum(cena)
+from bilety_cl b
+join seanse_clean  se on b.seans_id = se.seans_id
+where data_seansu >= '2025-12-01'
+  AND data_seansu < '2026-01-01'
+
+--------------no. 4 - Cardholders with no tickets in the fourth quarter 
+
+
+SELECT COUNT(*) AS bez_zakupu
+FROM kino.klienci
+WHERE klient_id NOT IN 
+   (SELECT klient_id 
+   FROM kino.bilety
+   where klient_id is not null
+   );
+--------------- no. 5 - Customers without an email address
+
+select count(*)
+from kino.klienci
+where email is null
+
+---------------- no. 6 - Discounted and Student Tickets in Kraków
+select count(*)
+from bilety_cl b
+join kino.seanse se on b.seans_id=se.seans_id
+join kino.sale s on se.sala_id=s.sala_id
+join kino.kina k on k.kino_id=s.kino_id
+where k.miasto = 'Kraków'
+and bilet_id in (
+   select bilet_id
+   from bilety_cl
+   where rodzaj = 'szkolny' or rodzaj = 'ulgowy'
+   );
+
+-------------------- no. 7 - Bar Revenue in Q4 (PLN)
+SELECT
+    (SELECT SUM(wartosc)
+     FROM kino.bar) AS sprzedaz_bar,
+
+    (SELECT SUM(cena)
+     FROM bilety_cl) AS sprzedaz_biletow;
+
+
+------------------ no. 8 - Screenings in December with No Tickets Sold
+SELECT COUNT(*) AS puste_seanse
+FROM kino.seanse AS s
+LEFT JOIN kino.bilety AS b ON b.seans_id = s.seans_id
+WHERE b.bilet_id IS NULL
+ AND s.data_seansu >= '2025-12-01';
+
+----------------- no. 9 - Best-performing cinema in Q4: ticket revenue (PLN)
+SELECT k.miasto, SUM(b.cena) AS przychod
+FROM kino.bilety AS b
+JOIN kino.seanse AS s ON s.seans_id = b.seans_id
+JOIN kino.sale AS sa ON sa.sala_id = s.sala_id
+JOIN kino.kina AS k ON k.kino_id = sa.kino_id
+GROUP BY k.miasto
+ORDER BY przychod DESC;
+
+------------------- no. 10 - Share of tickets purchased online in %
+select round(sum (case when kanal_cl = 'Online' then 1 else 0 end) * 100.0 / count(*),1) as percent_online_tickets
+from bilety_cl bc 
+
+-----------------no. 11 -  Most popular film of the quarter (title)
+select f.tytul ,count(b.bilet_id) as amount
+from bilety_cl b
+join kino.seanse se on se.seans_id=b.seans_id
+join kino.filmy f on se.film_id=f.film_id
+group by f.tytul
+order by 2 desc
+limit 1;
+
+------------------ cleaning the rezerwacje_grupowe table
+create view rez_grup_cl as
+select rezerwacja_id, zamawiajacy, kino_id, cast (data_wizyty as date) as data_wizyty_cl, liczba_osob, tytul_filmu
+from kino.rezerwacje_grupowe
+
+-------------------no. 12 - Group Reservations in December (Number of Groups)
+select count(*)
+from rez_grup_cl
+where data_wizyty_cl >= '2025-12-01' and data_wizyty_cl <= '2025-12-31';
+
