@@ -70,7 +70,7 @@ Since the query uses 100 rather than 100.0, the percentage calculation does not 
 
 Solution:
 
-<img width="405" height="535" alt="image" src="https://github.com/user-attachments/assets/37e264ed-0e0a-43ec-17a-aa722723d5b5" />
+<img width="487" height="459" alt="image" src="https://github.com/user-attachments/assets/92019780-4fbd-46e4-b3b6-f9523991dab4" />
 
 To sum up:
 The logic of the query is correct; however, the use of integer arithmetic (100 instead of 100.0) causes a loss of precision. This leads to an underestimated average screening occupancy and a result that does not fully reflect the actual occupancy rate.
