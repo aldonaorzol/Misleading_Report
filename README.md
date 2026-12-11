@@ -314,9 +314,9 @@ Result: 66
 
 Insight:
 
-<img width="902" height="476" alt="image" src="https://github.com/user-attachments/assets/9d8215c4-31ff-4508-b210-fcde6bbb9c8a" />
-
 I noticed that the data_wizyty column stores its values as TEXT, so filtering on dates in this form returns incorrect results. The key problem is that SQL compares text values as character strings, alphabetically and character by character, based on their character codes, rather than chronologically. As a result, the query returned misleading rows instead of raising an error.
+
+<img width="902" height="476" alt="image" src="https://github.com/user-attachments/assets/9d8215c4-31ff-4508-b210-fcde6bbb9c8a" />
 
 I created the rez_grup_cl view instead of modifying the source data, which preserves the original records and makes a future audit possible.
 
