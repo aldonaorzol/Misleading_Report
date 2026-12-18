@@ -48,8 +48,13 @@ FROM kino.bilety;
 Verifying:
 <img width="320" height="52" alt="image" src="https://github.com/user-attachments/assets/7017c47d-e96c-4acd-b15f-63b22c17ed60" />
 
+Values from September
+<img width="878" height="301" alt="image" src="https://github.com/user-attachments/assets/653348fc-b6d7-4a8e-aeca-4e331e51d11a" />
+
+In the `kino.bilety` table, the `data_zakupu` column contains dates from the end of September 2025 (26–30 September in the preview). However, the report covers the last quarter and presents data by screening date, not by ticket sale date.
+
 To sum up:
-As we can see in the screenshot above, the data does not contain any duplicate values.
+As we can see in the screenshots above, the data contains no duplicate values and no values outside the last quarter.
 
 ### 2. Average Screening Occupancy (%)
 Oliwier's query:
