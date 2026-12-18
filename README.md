@@ -11,7 +11,7 @@ DBeaver, Copilot
 ### Schema:
 The database consists of eight tables describing a cinema chain: kina (cinemas), sale (halls), filmy (films), seanse (screenings), bilety (tickets), klienci (customers), bar (bar transactions) and rezerwacje_grupowe (group bookings).
 
-<img width="949" height="711" alt="image" src="https://github.com/user-attachments/assets/15ae7d89-fdfa-4642-a1e8-9a04f21186cf" />
+<img width="1236" height="637" alt="image" src="https://github.com/user-attachments/assets/04783b55-c660-4ad8-a172-f1fc69bd6710" />
 
 ### Import validation:
 
@@ -48,7 +48,7 @@ FROM kino.bilety;
 Verifying:
 <img width="320" height="52" alt="image" src="https://github.com/user-attachments/assets/7017c47d-e96c-4acd-b15f-63b22c17ed60" />
 
-Values from September
+Values from September:
 <img width="878" height="301" alt="image" src="https://github.com/user-attachments/assets/653348fc-b6d7-4a8e-aeca-4e331e51d11a" />
 
 In the `kino.bilety` table, the `data_zakupu` column contains dates from the end of September 2025 (26–30 September in the preview). However, the report covers the last quarter and presents data by screening date, not by ticket sale date.
